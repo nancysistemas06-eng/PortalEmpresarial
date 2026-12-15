@@ -1,0 +1,380 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Empresarial | Abarrotes Keno</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            color: #263238;
+        }
+
+        header {
+            background: #ffffff;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            border-bottom: 4px solid #e96f16;
+            box-shadow: 0 3px 12px #0000000d;
+        }
+
+        .marca {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            width: 145px;
+            height: 100px;
+            object-fit: contain;
+        }
+
+        .marca-texto {
+            border-left: 2px solid #e5e7eb;
+            padding-left: 18px;
+        }
+
+        .marca-texto h1 {
+            margin: 0;
+            color: #bd202b;
+            font-size: 23px;
+        }
+
+        .marca-texto p {
+            margin: 6px 0 0;
+            color: #239ba5;
+            font-weight: bold;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .usuario {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .usuario-info {
+            text-align: right;
+        }
+
+        .usuario-info strong {
+            display: block;
+            color: #263238;
+        }
+
+        .usuario-info span {
+            color: #239ba5;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .salir {
+            background: #bd202b;
+            color: white;
+            text-decoration: none;
+            padding: 11px 17px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .salir:hover {
+            background: #991b23;
+        }
+
+        main {
+            max-width: 1150px;
+            margin: 45px auto;
+            padding: 0 22px;
+        }
+
+        .bienvenida {
+            margin-bottom: 35px;
+        }
+
+        .bienvenida h2 {
+            font-size: 30px;
+            color: #263238;
+            margin-bottom: 8px;
+        }
+
+        .bienvenida p {
+            color: #64748b;
+            margin: 0;
+        }
+
+        .administracion {
+            margin-bottom: 28px;
+        }
+
+        .boton-admin {
+            display: inline-block;
+            background: #e96f16;
+            color: white;
+            text-decoration: none;
+            padding: 12px 19px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .sistemas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .tarjeta {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #0000000c;
+            border: 1px solid #e8edf1;
+            border-top: 5px solid #239ba5;
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px #00000015;
+        }
+
+        .icono {
+            width: 55px;
+            height: 55px;
+            background: #e8f5f5;
+            color: #239ba5;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+        }
+
+        .tarjeta h3 {
+            color: #263238;
+            font-size: 21px;
+            margin: 20px 0 10px;
+        }
+
+        .tarjeta p {
+            color: #64748b;
+            line-height: 1.6;
+            min-height: 52px;
+        }
+
+        .estado {
+            display: inline-block;
+            color: #15803d;
+            font-size: 12px;
+            font-weight: bold;
+            margin: 8px 0 18px;
+        }
+
+        .boton {
+            display: block;
+            background: #239ba5;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            padding: 14px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .boton:hover {
+            background: #187d86;
+        }
+
+        .sin-accesos {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            color: #64748b;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 15px;
+            color: #94a3b8;
+            font-size: 12px;
+            margin-top: 55px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 15px 5%;
+            }
+
+            .marca {
+                gap: 10px;
+            }
+
+            .logo {
+                width: 95px;
+                height: 75px;
+            }
+
+            .marca-texto {
+                padding-left: 10px;
+            }
+
+            .marca-texto h1 {
+                font-size: 17px;
+            }
+
+            .marca-texto p {
+                font-size: 10px;
+            }
+
+            .usuario {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .usuario-info {
+                text-align: left;
+            }
+
+            main {
+                margin-top: 30px;
+            }
+
+            .bienvenida h2 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="marca">
+        <img class="logo"
+             src="{% static 'portal/logo-keno.webp.jpeg' %}"
+             alt="Logotipo Abarrotes Keno">
+
+        <div class="marca-texto">
+            <h1>ABARROTES KENO</h1>
+            <p>PORTAL EMPRESARIAL</p>
+        </div>
+    </div>
+
+    <div class="usuario">
+        <div class="usuario-info">
+            <strong>{{ request.user.username }}</strong>
+            <span>{{ request.user.get_rol_display }}</span>
+        </div>
+
+        <a class="salir" href="{% url 'logout' %}"
+           onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+            Cerrar sesión
+        </a>
+
+        <form id="logout-form" method="post"
+              action="{% url 'logout' %}" style="display:none;">
+            {% csrf_token %}
+        </form>
+    </div>
+
+</header>
+
+<main>
+
+    <section class="bienvenida">
+        <h2>¡Bienvenido al Portal!</h2>
+        <p>
+            Selecciona la herramienta empresarial
+            que necesitas utilizar.
+        </p>
+    </section>
+
+    {% if request.user.is_superuser or request.user.rol == 'ADMIN' %}
+    <div class="administracion">
+        <a class="boton-admin" href="{% url 'usuarios_lista' %}">
+            ⚙ Administración de usuarios
+        </a>
+    </div>
+    {% endif %}
+
+    <section class="sistemas">
+
+        {% if request.user.is_superuser or request.user.rol == 'ADMIN' or request.user.acceso_inventario %}
+        <article class="tarjeta">
+
+            <div class="icono">📦</div>
+
+            <h3>Inventario de Etiquetas</h3>
+
+            <p>
+                Consulta y administra el inventario de etiquetas,
+                existencias y movimientos de nuestras sucursales.
+            </p>
+
+            <span class="estado">● Sistema disponible</span>
+
+            <a class="boton"
+               href="https://inventarioetiqueta.vercel.app/accounts/login/">
+                ENTRAR AL SISTEMA →
+            </a>
+
+        </article>
+        {% endif %}
+
+        {% if request.user.is_superuser or request.user.rol == 'ADMIN' or request.user.acceso_incidencias %}
+        <article class="tarjeta">
+
+            <div class="icono">📋</div>
+
+            <h3>Control de Incidencias</h3>
+
+            <p>
+                Consulta y administra las solicitudes,
+                reportes e incidencias de la empresa.
+            </p>
+
+            <span class="estado">● Sistema disponible</span>
+
+            <a class="boton"
+               href="https://solicitud1.vercel.app/accounts/login/">
+                ENTRAR AL SISTEMA →
+            </a>
+
+        </article>
+        {% endif %}
+
+    </section>
+
+    {% if not request.user.is_superuser and request.user.rol != 'ADMIN' and not request.user.acceso_inventario and not request.user.acceso_incidencias %}
+        <div class="sin-accesos">
+            No tienes sistemas asignados. Contacta al administrador.
+        </div>
+    {% endif %}
+
+</main>
+
+<footer>
+    Abarrotes Keno © 2026
+    <br>
+    Portal Empresarial
+</footer>
+
+</body>
+</html>

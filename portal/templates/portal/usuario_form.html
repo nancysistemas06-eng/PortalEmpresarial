@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ titulo }} | Abarrotes Keno</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+        header {
+            background: #12345a;
+            color: white;
+            padding: 22px 7%;
+        }
+        main {
+            max-width: 650px;
+            margin: 35px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+        }
+        label {
+            font-weight: bold;
+        }
+        input, select {
+            padding: 10px;
+            margin: 8px 0 18px;
+            max-width: 100%;
+        }
+        input[type=text], input[type=email], input[type=password] {
+            width: 95%;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+        button {
+            background: #12345a;
+            color: white;
+            border: 0;
+            padding: 13px 22px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+        .errorlist {
+            color: #dc2626;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>ABARROTES KENO | Administración</h2>
+</header>
+
+<main>
+    <h2>{{ titulo }}</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Guardar usuario</button>
+        <a href="{% url 'usuarios_lista' %}">Cancelar</a>
+    </form>
+</main>
+
+</body>
+</html>

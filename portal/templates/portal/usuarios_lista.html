@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Usuarios | Abarrotes Keno</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+        header {
+            background: #12345a;
+            color: white;
+            padding: 22px 6%;
+        }
+        main {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+        .barra {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .boton {
+            background: #12345a;
+            color: white;
+            padding: 12px 18px;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+        .tabla {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        th {
+            background: #e2e8f0;
+        }
+        .mensaje {
+            padding: 12px;
+            background: #dcfce7;
+            margin-bottom: 15px;
+            border-radius: 7px;
+        }
+        .estado {
+            font-weight: bold;
+        }
+        @media(max-width: 700px) {
+            .tabla { font-size: 12px; }
+            th, td { padding: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>ABARROTES KENO | Administración</h2>
+</header>
+
+<main>
+    <div class="barra">
+        <div>
+            <h2>Usuarios del portal</h2>
+            <p>Administración de cuentas y permisos.</p>
+        </div>
+
+        <a class="boton" href="{% url 'usuario_crear' %}">
+            + Crear usuario
+        </a>
+    </div>
+
+    {% for mensaje in messages %}
+        <div class="mensaje">{{ mensaje }}</div>
+    {% endfor %}
+
+    <table class="tabla">
+        <thead>
+            <tr>
+                <th>Usuario</th>
+                <th>Nombre</th>
+                <th>Rol</th>
+                <th>Inventario</th>
+                <th>Incidencias</th>
+                <th>Estado</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in usuarios %}
+            <tr>
+                <td>{{ u.username }}</td>
+                <td>{{ u.first_name }} {{ u.last_name }}</td>
+                <td>{{ u.get_rol_display }}</td>
+                <td>{{ u.acceso_inventario|yesno:"Sí,No" }}</td>
+                <td>{{ u.acceso_incidencias|yesno:"Sí,No" }}</td>
+                <td class="estado">
+                    {{ u.is_active|yesno:"Activo,Inactivo" }}
+                </td>
+                <td>
+                    <a href="{% url 'usuario_editar' u.pk %}">
+                        Editar
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7">No hay usuarios registrados.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <p>
+        <a href="{% url 'panel' %}">Volver al portal</a>
+    </p>
+</main>
+
+</body>
+</html>

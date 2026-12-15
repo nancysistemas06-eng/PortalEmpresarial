@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Abarrotes Keno</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #12345a;
+            color: white;
+            padding: 28px 8%;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        header p {
+            margin-bottom: 0;
+            color: #cbd5e1;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 55px auto;
+            padding: 0 20px;
+        }
+
+        .bienvenida {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .bienvenida h2 {
+            font-size: 32px;
+        }
+
+        .sistemas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .tarjeta {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px #00000010;
+            border-top: 5px solid #2384c6;
+        }
+
+        .tarjeta h3 {
+            color: #12345a;
+        }
+
+        .tarjeta p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .estado {
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>ABARROTES KENO</h1>
+    <p>Portal Empresarial</p>
+</header>
+
+<main>
+
+    <section class="bienvenida">
+        <h2>Bienvenido</h2>
+        <p>Accede a las herramientas empresariales de Abarrotes Keno.</p>
+    </section>
+
+    <section class="sistemas">
+
+        <article class="tarjeta">
+            <h3>Inventario de Etiquetas</h3>
+            <p>
+                Consulta y administra el inventario de etiquetas
+                de nuestras sucursales.
+            </p>
+            <span class="estado">Sistema disponible</span>
+        </article>
+
+        <article class="tarjeta">
+            <h3>Control de Incidencias</h3>
+            <p>
+                Consulta y administra las solicitudes
+                e incidencias de la empresa.
+            </p>
+            <span class="estado">Sistema disponible</span>
+        </article>
+
+    </section>
+
+</main>
+
+<footer>
+    Abarrotes Keno © 2026
+    <br>
+    Portal Empresarial
+</footer>
+
+</body>
+</html>
