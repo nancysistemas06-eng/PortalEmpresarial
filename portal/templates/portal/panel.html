@@ -265,7 +265,6 @@
 <body>
 
 <header>
-
     <div class="marca">
         <img class="logo"
              src="{% static 'portal/logo-keno.webp.jpeg' %}"
@@ -282,18 +281,15 @@
             <strong>{{ request.user.username }}</strong>
             <span>{{ request.user.get_rol_display }}</span>
         </div>
-
         <a class="salir" href="{% url 'logout' %}"
            onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
             Cerrar sesión
         </a>
-
-        <form id="logout-form" method="post"
-              action="{% url 'logout' %}" style="display:none;">
-            {% csrf_token %}
-        </form>
     </div>
-
+         <form id="logout-form" method="post"
+          action="{% url 'logout' %}" style="display:none;">
+          {% csrf_token %}
+         </form>
 </header>
 
 <main>

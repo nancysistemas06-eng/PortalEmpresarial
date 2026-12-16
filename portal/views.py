@@ -9,7 +9,7 @@ from .forms import UsuarioCrearForm, UsuarioEditarForm
 
 def es_admin(user):
     return user.is_authenticated and (
-        user.is_superuser or user.rol == 'ADMIN'
+        user.is_superuser or getattr(user, 'rol', None) == 'ADMIN'
     )
 
 
@@ -19,6 +19,7 @@ admin_requerido = user_passes_test(es_admin)
 def inicio(request):
     if request.user.is_authenticated:
         return redirect('panel')
+
     return render(request, 'portal/inicio.html')
 
 
@@ -45,7 +46,10 @@ def usuario_crear(request):
 
         if form.is_valid():
             form.save()
-            messages.success(request, 'Usuario creado correctamente.')
+            messages.success(
+                request,
+                'Usuario creado correctamente.'
+            )
             return redirect('usuarios_lista')
     else:
         form = UsuarioCrearForm()
@@ -61,17 +65,40 @@ def usuario_crear(request):
 def usuario_editar(request, pk):
     usuario = get_object_or_404(Usuario, pk=pk)
 
+    # Un ADMIN normal no puede modificar al superadministrador.
     if usuario.is_superuser and not request.user.is_superuser:
-        messages.error(request, 'No puedes modificar una cuenta superadministradora.')
+        messages.error(
+            request,
+            'No puedes modificar una cuenta superadministradora.'
+        )
         return redirect('usuarios_lista')
 
     if request.method == 'POST':
-        form = UsuarioEditarForm(request.POST, instance=usuario)
+        form = UsuarioEditarForm(
+            request.POST,
+            instance=usuario
+        )
 
         if form.is_valid():
-            form.save()
-            messages.success(request, 'Usuario actualizado correctamente.')
+            usuario_editado = form.save(commit=False)
+
+            # Un ADMIN normal no puede cambiar su propio rol
+            # ni desactivar su propia cuenta.
+            if (
+                usuario.pk == request.user.pk
+                and not request.user.is_superuser
+            ):
+                usuario_editado.rol = request.user.rol
+                usuario_editado.is_active = request.user.is_active
+
+            usuario_editado.save()
+
+            messages.success(
+                request,
+                'Usuario actualizado correctamente.'
+            )
             return redirect('usuarios_lista')
+
     else:
         form = UsuarioEditarForm(instance=usuario)
 

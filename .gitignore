@@ -5,3 +5,7 @@ db.sqlite3
 .env
 staticfiles/
 media/
+usuarios_portal.json
+
+# Llaves privadas y publicas OIDC
+secrets/
